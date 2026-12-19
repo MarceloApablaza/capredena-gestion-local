@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="refresh" content="1;url=http://localhost:3000" />
+  <title>Abrir Sistema CAPREDENA Limache (Red Local)</title>
+  <style>
+    body {
+      margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center;
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      background: linear-gradient(135deg, #fdf2f8 0%, #f3e8ff 100%);
+      color: #2e1042; padding: 1.5rem;
+    }
+    .card {
+      background: #fff; border: 2px solid #d8b4fe; border-radius: 16px;
+      padding: 2rem; max-width: 520px; width: 100%; text-align: center;
+      box-shadow: 0 12px 32px rgba(124, 58, 237, 0.12);
+    }
+    h1 { margin: 0 0 0.5rem; font-size: 1.4rem; color: #7c3aed; }
+    p { margin: 0.4rem 0 1rem; color: #6b4e7d; font-size: 0.95rem; }
+    .links { display: flex; flex-direction: column; gap: 0.6rem; margin-top: 1rem; }
+    .btn {
+      display: block; padding: 0.75rem 1rem; border-radius: 10px; text-decoration: none;
+      background: linear-gradient(90deg, #9333ea, #db2777); color: #fff; font-weight: 700;
+    }
+    .note { margin-top: 1.2rem; font-size: 0.82rem; color: #6b4e7d; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>CAPREDENA Limache &bull; Red Local</h1>
+    <p>Conectando automaticamente al servidor local del centro...</p>
+    <div class="links">
+        <a class="btn" href="http://localhost:3000">http://localhost:3000</a>
+        <a class="btn" href="http://SERVIDOR-LOCAL:3000">http://SERVIDOR-LOCAL:3000</a>
+        <a class="btn" href="http://localhost:3000">http://localhost:3000</a>
+    </div>
+    <p class="note">
+      Equipo servidor: <strong>SERVIDOR-LOCAL</strong> &bull; Puerto <strong>3000</strong>.<br />
+      Si no abre automaticamente, haga clic en el enlace superior o verifique que
+      <strong>INICIAR_SERVIDOR_LOCAL.bat</strong> este abierto en el computador principal.
+    </p>
+  </div>
+  <script>
+    setTimeout(function () { window.location.href = "http://localhost:3000"; }, 600);
+  </script>
+</body>
+</html>

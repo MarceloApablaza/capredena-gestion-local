@@ -1,0 +1,46 @@
+================================================================================
+GUIA RAPIDA DE USO EN RED LOCAL (LAN) - CAPREDENA LIMACHE
+================================================================================
+
+1. COMO FUNCIONA EN LA RED LOCAL DEL CENTRO
+--------------------------------------------------------------------------------
+- Copie la carpeta completa "CAPREDENA_GESTION_LOCAL" en el computador principal
+  (o en una carpeta compartida en la red interna del centro).
+- En ese computador principal, haga doble clic en:
+      INICIAR_SERVIDOR_LOCAL.bat
+- Si otros computadores del centro no logran conectarse la primera vez por el
+  Firewall de Windows, haga clic derecho en:
+      HABILITAR_FIREWALL_RED_LOCAL.bat -> "Ejecutar como administrador" (una sola vez).
+
+2. COMO INGRESAN LAS NUTRICIONISTAS Y PRODUCCION DESDE OTROS COMPUTADORES
+--------------------------------------------------------------------------------
+Opcion A (Desde la carpeta compartida en red):
+  - Cada nutricionista entra a la carpeta compartida y hace doble clic en:
+        ABRIR_SISTEMA_DESDE_RED.html
+  - Se abrira automaticamente su navegador apuntando al servidor local del centro.
+
+Opcion B (Directo en Chrome / Edge):
+  - Escribir en la barra de direcciones la URL que aparece en la ventana negra
+    del servidor (o en el boton "Red Local" dentro del sistema), por ejemplo:
+        http://192.168.1.50:3000
+  - Pueden guardarla en Favoritos del navegador de cada PC.
+
+3. CUENTAS DE PRUEBA INICIALES
+--------------------------------------------------------------------------------
+- Nutricionista (control total: modulos, usuarios, capacidades, alertas y alarmas):
+    Correo    : nutricion.clinica@capredena.gob.cl
+    Contrasena: Clinica2026!
+
+- Produccion (solo visualizacion en televisor: carrusel de 3 modulos y alertas en vivo):
+    Correo    : produccion.cocina@capredena.gob.cl
+    Contrasena: Cocina2026!
+
+* Nota: Desde el perfil Nutricionista (pestana "Personal") puede crear
+  un usuario y contrasena propios para cada nutricionista del centro.
+
+4. IMPORTANTE PARA EL SONIDO DE ALERTAS
+--------------------------------------------------------------------------------
+- En la pantalla de Produccion (y Clinico), haga clic una vez en el boton
+  "Activar Sonido" (o cualquier lugar de la pantalla) al iniciar el turno para
+  que el navegador habilite los parlantes para alertas y alarmas horarias.
+================================================================================

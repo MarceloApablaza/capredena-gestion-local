@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Diagrama Entidad-Relación (Notación de Chen) — CAPREDENA Limache</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: #f1f5f9;
+      color: #0f172a;
+      padding: 1.5rem;
+    }
+    .sheet {
+      max-width: 1600px;
+      margin: 0 auto;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 1.25rem;
+      box-shadow: 0 4px 18px rgba(15, 23, 42, 0.08);
+    }
+    .toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+      padding-bottom: 0.85rem;
+      border-bottom: 1px solid #e2e8f0;
+    }
+    .toolbar h1 { font-size: 1.1rem; }
+    .toolbar p { font-size: 0.85rem; color: #475569; }
+    .btn {
+      background: #5b21b6;
+      color: #ffffff;
+      border: 0;
+      border-radius: 6px;
+      padding: 0.5rem 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      font-size: 0.85rem;
+    }
+    .diagram-frame { width: 100%; overflow-x: auto; text-align: center; }
+    .diagram-frame img { max-width: 100%; height: auto; display: block; margin: 0 auto; }
+    @media print {
+      body { background: #ffffff; padding: 0; }
+      .toolbar { display: none; }
+      .sheet { border: 0; box-shadow: none; padding: 0; }
+    }
+  </style>
+</head>
+<body>
+  <main class="sheet">
+    <header class="toolbar">
+      <div>
+        <h1>Diagrama Entidad-Relación en Notación de Chen — 6 Entidades (3FN)</h1>
+        <p>Respaldo vectorial de alta resolución listo para exportar a PDF o insertar en el Informe Final de Título.</p>
+      </div>
+      <div>
+        <a class="btn" href="./diagrama_er_chen.svg" download="diagrama_er_chen_capredena.svg">Descargar SVG</a>
+        <button class="btn" type="button" onclick="window.print()">Imprimir / Exportar PDF</button>
+      </div>
+    </header>
+    <section class="diagram-frame" aria-label="Diagrama ER Notación de Chen">
+      <img src="./diagrama_er_chen.svg" alt="Diagrama Entidad-Relación en Notación de Chen de las 6 entidades 3FN: Roles, Usuarios, Regimenes, Pacientes, Consistencias_IDDSI e Historial_Minutas" />
+    </section>
+  </main>
+</body>
+</html>

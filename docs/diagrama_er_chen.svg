@@ -1,0 +1,216 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1560 1020" width="1560" height="1020" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <style>
+      .bg { fill: #ffffff; }
+      .title { font-size: 22px; font-weight: 700; fill: #0f172a; }
+      .subtitle { font-size: 13px; fill: #334155; }
+      .entity { fill: #ede9fe; stroke: #5b21b6; stroke-width: 2.5; }
+      .entity-fact { fill: #dbeafe; stroke: #1d4ed8; stroke-width: 2.5; }
+      .entity-txt { font-size: 15px; font-weight: 700; fill: #0f172a; text-anchor: middle; dominant-baseline: middle; }
+      .rel { fill: #fef3c7; stroke: #b45309; stroke-width: 2; }
+      .rel-txt { font-size: 12px; font-weight: 700; fill: #78350f; text-anchor: middle; dominant-baseline: middle; }
+      .attr { fill: #f8fafc; stroke: #475569; stroke-width: 1.5; }
+      .attr-pk { fill: #dcfce7; stroke: #15803d; stroke-width: 2; }
+      .attr-txt { font-size: 11px; fill: #0f172a; text-anchor: middle; dominant-baseline: middle; }
+      .pk-txt { font-size: 11px; font-weight: 700; fill: #14532d; text-anchor: middle; dominant-baseline: middle; text-decoration: underline; }
+      .line { stroke: #334155; stroke-width: 1.8; fill: none; }
+      .line-attr { stroke: #64748b; stroke-width: 1.2; fill: none; }
+      .card { font-size: 13px; font-weight: 800; fill: #b91c1c; }
+      .legend-box { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.5; }
+      .legend-txt { font-size: 12px; fill: #1e293b; }
+    </style>
+  </defs>
+
+  <rect class="bg" width="1560" height="1020" />
+
+  <!-- Encabezado academico -->
+  <text x="780" y="36" text-anchor="middle" class="title">Diagrama Entidad-Relación en Notación de Chen (3FN — 6 Entidades)</text>
+  <text x="780" y="58" text-anchor="middle" class="subtitle">Sistema Web de Trazabilidad Dietoterapéutica y Alertas Clínicas Tempranas — CAPREDENA Limache (IDDSI / Ley N° 20.584 / Big Data Clínico)</text>
+
+  <!-- ==================== CONEXIONES DE RELACIONES ==================== -->
+  <!-- Roles (1) -- posee -- (N) Usuarios -->
+  <line class="line" x1="250" y1="220" x2="365" y2="220" />
+  <line class="line" x1="485" y1="220" x2="585" y2="220" />
+  <text x="278" y="208" class="card">1</text>
+  <text x="556" y="208" class="card">N</text>
+
+  <!-- Usuarios (1) -- registra -- (N) Historial_Minutas -->
+  <line class="line" x1="765" y1="220" x2="900" y2="220" />
+  <line class="line" x1="1040" y1="220" x2="1150" y2="220" />
+  <line class="line" x1="1150" y1="220" x2="1150" y2="415" />
+  <text x="790" y="208" class="card">1</text>
+  <text x="1162" y="395" class="card">N</text>
+
+  <!-- Regimenes (1) -- prescribe_en -- (N) Pacientes -->
+  <line class="line" x1="250" y1="535" x2="365" y2="535" />
+  <line class="line" x1="495" y1="535" x2="585" y2="535" />
+  <text x="275" y="523" class="card">1</text>
+  <text x="556" y="523" class="card">N</text>
+
+  <!-- Regimenes (1) -- queda_en -- (N) Historial_Minutas -->
+  <polyline class="line" points="160,495 160,360 950,360 1110,415" />
+  <text x="172" y="482" class="card">1</text>
+  <text x="1080" y="396" class="card">N</text>
+
+  <!-- Pacientes (1) -- genera -- (N) Historial_Minutas -->
+  <line class="line" x1="765" y1="535" x2="880" y2="535" />
+  <line class="line" x1="1010" y1="535" x2="1085" y2="465" />
+  <text x="790" y="523" class="card">1</text>
+  <text x="1052" y="476" class="card">N</text>
+
+  <!-- Consistencias_IDDSI (1) -- aplica_sol_liq -- (N) Pacientes (2 FKs: solido + liquido) -->
+  <line class="line" x1="675" y1="805" x2="675" y2="710" />
+  <line class="line" x1="675" y1="620" x2="675" y2="575" />
+  <text x="687" y="795" class="card">1</text>
+  <text x="687" y="596" class="card">N (×2 FK)</text>
+
+  <!-- Consistencias_IDDSI (1) -- traza_iddsi -- (N) Historial_Minutas (2 FKs: solido + liquido) -->
+  <polyline class="line" points="785,845 1175,845 1175,710" />
+  <line class="line" x1="1175" y1="620" x2="1175" y2="495" />
+  <text x="802" y="833" class="card">1</text>
+  <text x="1186" y="520" class="card">N (×2 FK)</text>
+
+  <!-- ==================== 1. ENTIDAD: Roles ==================== -->
+  <line class="line-attr" x1="160" y1="185" x2="85" y2="120" />
+  <line class="line-attr" x1="160" y1="185" x2="210" y2="115" />
+  <line class="line-attr" x1="160" y1="255" x2="115" y2="310" />
+  <ellipse class="attr-pk" cx="85" cy="115" rx="55" ry="20" />
+  <text x="85" y="115" class="pk-txt">id_rol</text>
+  <ellipse class="attr" cx="220" cy="115" rx="68" ry="20" />
+  <text x="220" y="115" class="attr-txt">nombre_rol</text>
+  <ellipse class="attr" cx="115" cy="315" rx="85" ry="20" />
+  <text x="115" y="315" class="attr-txt">descripcion_permisos</text>
+  <rect class="entity" x="70" y="185" width="180" height="70" rx="4" />
+  <text x="160" y="220" class="entity-txt">Roles</text>
+
+  <!-- ==================== 2. ENTIDAD: Usuarios ==================== -->
+  <line class="line-attr" x1="675" y1="185" x2="530" y2="115" />
+  <line class="line-attr" x1="675" y1="185" x2="675" y2="105" />
+  <line class="line-attr" x1="675" y1="185" x2="825" y2="115" />
+  <line class="line-attr" x1="675" y1="255" x2="555" y2="315" />
+  <line class="line-attr" x1="675" y1="255" x2="685" y2="315" />
+  <line class="line-attr" x1="675" y1="255" x2="825" y2="315" />
+  <ellipse class="attr-pk" cx="525" cy="115" rx="62" ry="20" />
+  <text x="525" y="115" class="pk-txt">id_usuario</text>
+  <ellipse class="attr" cx="675" cy="105" rx="78" ry="20" />
+  <text x="675" y="105" class="attr-txt">nombre_completo</text>
+  <ellipse class="attr" cx="835" cy="115" rx="82" ry="20" />
+  <text x="835" y="115" class="attr-txt">correo_institucional</text>
+  <ellipse class="attr" cx="550" cy="315" rx="68" ry="20" />
+  <text x="550" y="315" class="attr-txt">password_hash</text>
+  <ellipse class="attr" cx="690" cy="315" rx="70" ry="20" />
+  <text x="690" y="315" class="attr-txt">token_recup / exp</text>
+  <ellipse class="attr" cx="835" cy="315" rx="64" ry="20" />
+  <text x="835" y="315" class="attr-txt">estado_activo</text>
+  <rect class="entity" x="585" y="185" width="180" height="70" rx="4" />
+  <text x="675" y="220" class="entity-txt">Usuarios</text>
+
+  <!-- ==================== 3. ENTIDAD: Regimenes ==================== -->
+  <line class="line-attr" x1="160" y1="570" x2="85" y2="645" />
+  <line class="line-attr" x1="160" y1="570" x2="225" y2="645" />
+  <line class="line-attr" x1="160" y1="570" x2="155" y2="705" />
+  <ellipse class="attr-pk" cx="85" cy="650" rx="62" ry="20" />
+  <text x="85" y="650" class="pk-txt">id_regimen</text>
+  <ellipse class="attr" cx="235" cy="650" rx="76" ry="20" />
+  <text x="235" y="650" class="attr-txt">nombre_regimen</text>
+  <ellipse class="attr" cx="155" cy="710" rx="92" ry="20" />
+  <text x="155" y="710" class="attr-txt">restriccion_nutricional</text>
+  <rect class="entity" x="70" y="495" width="180" height="75" rx="4" />
+  <text x="160" y="533" class="entity-txt">Regimenes</text>
+
+  <!-- ==================== 4. ENTIDAD: Pacientes ==================== -->
+  <line class="line-attr" x1="675" y1="495" x2="520" y2="430" />
+  <line class="line-attr" x1="675" y1="495" x2="650" y2="425" />
+  <line class="line-attr" x1="675" y1="495" x2="795" y2="430" />
+  <line class="line-attr" x1="675" y1="575" x2="515" y2="640" />
+  <line class="line-attr" x1="675" y1="575" x2="825" y2="640" />
+  <ellipse class="attr-pk" cx="515" cy="430" rx="62" ry="20" />
+  <text x="515" y="430" class="pk-txt">id_paciente</text>
+  <ellipse class="attr" cx="655" cy="425" rx="66" ry="20" />
+  <text x="655" y="425" class="attr-txt">codigo_ficha</text>
+  <ellipse class="attr" cx="805" cy="430" rx="82" ry="20" />
+  <text x="805" y="430" class="attr-txt">numero_sala / cama</text>
+  <ellipse class="attr" cx="505" cy="645" rx="86" ry="20" />
+  <text x="505" y="645" class="attr-txt">observacion_alergias</text>
+  <ellipse class="attr" cx="845" cy="645" rx="86" ry="20" />
+  <text x="845" y="645" class="attr-txt">estado_hospitalizado</text>
+  <rect class="entity" x="585" y="495" width="180" height="80" rx="4" />
+  <text x="675" y="535" class="entity-txt">Pacientes</text>
+
+  <!-- ==================== 5. ENTIDAD: Consistencias_IDDSI ==================== -->
+  <line class="line-attr" x1="675" y1="885" x2="495" y2="945" />
+  <line class="line-attr" x1="675" y1="885" x2="625" y2="950" />
+  <line class="line-attr" x1="675" y1="885" x2="765" y2="950" />
+  <line class="line-attr" x1="675" y1="885" x2="925" y2="945" />
+  <ellipse class="attr-pk" cx="490" cy="948" rx="54" ry="20" />
+  <text x="490" y="948" class="pk-txt">id_iddsi</text>
+  <ellipse class="attr" cx="625" cy="952" rx="68" ry="20" />
+  <text x="625" y="952" class="attr-txt">nivel_iddsi (0-7)</text>
+  <ellipse class="attr" cx="770" cy="952" rx="68" ry="20" />
+  <text x="770" y="952" class="attr-txt">nombre_oficial</text>
+  <ellipse class="attr" cx="935" cy="948" rx="82" ry="20" />
+  <text x="935" y="948" class="attr-txt">aplica_a_tipo / desc</text>
+  <rect class="entity" x="565" y="805" width="220" height="80" rx="4" />
+  <text x="675" y="845" class="entity-txt">Consistencias_IDDSI</text>
+
+  <!-- ==================== 6. ENTIDAD: Historial_Minutas (BIG DATA) ==================== -->
+  <line class="line-attr" x1="1275" y1="455" x2="1420" y2="335" />
+  <line class="line-attr" x1="1275" y1="455" x2="1435" y2="415" />
+  <line class="line-attr" x1="1275" y1="455" x2="1435" y2="495" />
+  <line class="line-attr" x1="1275" y1="455" x2="1425" y2="575" />
+  <ellipse class="attr-pk" cx="1430" cy="335" rx="88" ry="22" />
+  <text x="1430" y="335" class="pk-txt">id_historial (BIGINT)</text>
+  <ellipse class="attr" cx="1445" cy="415" rx="82" ry="20" />
+  <text x="1445" y="415" class="attr-txt">tipo_movimiento</text>
+  <ellipse class="attr" cx="1445" cy="495" rx="82" ry="20" />
+  <text x="1445" y="495" class="attr-txt">detalle_clinico</text>
+  <ellipse class="attr" cx="1435" cy="575" rx="90" ry="20" />
+  <text x="1435" y="575" class="attr-txt">fecha_hora_registro</text>
+  <rect class="entity-fact" x="1085" y="415" width="220" height="80" rx="4" />
+  <text x="1195" y="447" class="entity-txt">Historial_Minutas</text>
+  <text x="1195" y="468" class="attr-txt">(Tabla de Hechos Big Data)</text>
+
+  <!-- ==================== ROMBOS DE RELACION (NOTACION CHEN) ==================== -->
+  <!-- posee -->
+  <polygon class="rel" points="425,180 485,220 425,260 365,220" />
+  <text x="425" y="220" class="rel-txt">posee</text>
+
+  <!-- registra -->
+  <polygon class="rel" points="970,180 1040,220 970,260 900,220" />
+  <text x="970" y="220" class="rel-txt">registra</text>
+
+  <!-- prescribe -->
+  <polygon class="rel" points="430,495 495,535 430,575 365,535" />
+  <text x="430" y="535" class="rel-txt">asigna_actual</text>
+
+  <!-- queda_en -->
+  <polygon class="rel" points="950,325 1020,360 950,395 880,360" />
+  <text x="950" y="360" class="rel-txt">audita_regimen</text>
+
+  <!-- genera -->
+  <polygon class="rel" points="945,495 1010,535 945,575 880,535" />
+  <text x="945" y="535" class="rel-txt">genera</text>
+
+  <!-- aplica_sol_liq (Pacientes) -->
+  <polygon class="rel" points="675,620 755,665 675,710 595,665" />
+  <text x="675" y="658" class="rel-txt">prescribe</text>
+  <text x="675" y="674" class="rel-txt">sólido/líquido</text>
+
+  <!-- traza_iddsi (Historial) -->
+  <polygon class="rel" points="1175,620 1260,665 1175,710 1090,665" />
+  <text x="1175" y="658" class="rel-txt">traza IDDSI</text>
+  <text x="1175" y="674" class="rel-txt">sólido/líquido</text>
+
+  <!-- ==================== LEYENDA DE NOTACION DE CHEN ==================== -->
+  <rect class="legend-box" x="40" y="795" width="380" height="190" rx="8" />
+  <text x="60" y="822" class="entity-txt" style="text-anchor:start; font-size:14px;">Leyenda — Notación de Chen (3FN)</text>
+  <rect class="entity" x="60" y="840" width="48" height="22" rx="2" />
+  <text x="120" y="855" class="legend-txt">Entidad Fuerte (Tabla Relacional 3FN)</text>
+  <polygon class="rel" points="84,874 108,888 84,902 60,888" />
+  <text x="120" y="892" class="legend-txt">Relación (ON DELETE RESTRICT activo)</text>
+  <ellipse class="attr-pk" cx="84" cy="924" rx="24" ry="12" />
+  <text x="84" y="924" class="pk-txt" style="font-size:9px;">PK</text>
+  <text x="120" y="928" class="legend-txt">Atributo Clave Primaria (Subrayado)</text>
+  <ellipse class="attr" cx="84" cy="958" rx="24" ry="12" />
+  <text x="120" y="962" class="legend-txt">Atributo Descriptivo · Cardinalidad 1 : N</text>
+</svg>

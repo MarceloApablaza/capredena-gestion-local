@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Panel Nutricionista — Gestión de Módulos 1, 3 y 4, Pacientes y Alarmas — CAPREDENA Limache" />
+  <title>Nutricionista | CAPREDENA Limache</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <!-- Aviso preventivo de cierre por inactividad -->
+  <div id="inactivity-banner" class="session-banner u-hidden" role="alert">
+    <span id="inactivity-message">Su sesión se cerrará pronto por inactividad.</span>
+    <button type="button" id="btn-keep-alive" class="btn btn--primary btn--sm">
+      Mantener Sesión Activa
+    </button>
+  </div>
+
+  <!-- BARRA SUPERIOR DEL NUTRICIONISTA CLINICO -->
+  <header class="topbar" role="banner">
+    <div class="topbar__brand">
+      <div class="topbar__logo" aria-hidden="true">CL</div>
+      <div>
+        <h1 class="topbar__title">CAPREDENA Limache &bull; Nutricionista</h1>
+        <p id="clinico-user-name" class="topbar__subtitle">Perfil Nutricionista</p>
+      </div>
+    </div>
+
+    <div class="topbar__actions">
+      <div id="ws-status-pill" class="topbar__live" aria-live="polite">
+        <span class="topbar__live-dot" aria-hidden="true"></span>
+        <span id="ws-status-text">EN VIVO</span>
+      </div>
+
+      <div id="clinico-clock" class="topbar__clock" title="Hora Oficial de Chile (America/Santiago)">
+        00:00:00
+      </div>
+
+      <button type="button" id="btn-abrir-red" class="btn btn--sm" title="Ver dirección en red local para otros PCs">
+        🌐 Red Local
+      </button>
+
+      <a
+        href="/cocina.html"
+        target="_blank"
+        rel="noopener"
+        class="btn btn--pink btn--sm"
+        title="Abrir Pantalla de Producción (Carrusel TV) en nueva pestaña"
+      >
+        📺 Pantalla Producción
+      </a>
+
+      <button type="button" id="btn-logout" class="btn btn--danger-soft btn--sm">
+        Cerrar Sesión
+      </button>
+    </div>
+  </header>
+
+  <!-- CONTENIDO ESTATICO CON SCROLL NORMAL CON MOUSE -->
+  <main class="container" role="main">
+    <!-- Navegacion por pestanas -->
+    <nav class="tabs" aria-label="Menú principal clínico">
+      <div class="tabs__group">
+        <button type="button" id="view-tab-modulos" class="tabs__btn tabs__btn--active">
+          Módulos y Pacientes (<span id="badge-count-activos">0</span>)
+        </button>
+        <button type="button" id="view-tab-alarmas" class="tabs__btn">
+          ⏰ Alarmas y Alertas TV (<span id="badge-count-alarmas">0</span>)
+        </button>
+        <button type="button" id="view-tab-usuarios" class="tabs__btn">
+          Personal (<span id="badge-count-usuarios">0</span>)
+        </button>
+        <button type="button" id="view-tab-regimenes" class="tabs__btn">
+          Regímenes (<span id="badge-count-regimenes">0</span>)
+        </button>
+        <button type="button" id="view-tab-historial" class="tabs__btn">
+          Historial Clínico
+        </button>
+      </div>
+
+      <div class="tabs__group">
+        <button type="button" id="btn-restaurar-demo" class="btn btn--sm" title="Restaurar datos base (Módulos 1, 3 y 4)">
+          Restaurar Base
+        </button>
+      </div>
+    </nav>
+
+    <!-- =======================================================================
+         SECCION 1: UN SOLO RECUADRO PRINCIPAL (TIEMPOS DE COMIDA + MODULOS)
+         ======================================================================= -->
+    <section id="section-modulos" aria-label="Gestión por Tiempos de Comida y Módulos">
+      <div id="censo-feedback" class="form__notice section-notice u-hidden" role="status" aria-live="polite"></div>
+
+      <section class="panel" aria-labelledby="titulo-panel-modulos">
+        <!-- FILA 1: 7 TIEMPOS DE COMIDA EN ORDEN EXACTO -->
+        <div id="meal-tabs-bar" class="meal-tabs-bar" role="tablist" aria-label="Tiempos de comida">
+          <!-- Renderizado dinamicamente en orden: Desayuno, Hidratacion, Colacion AM, Almuerzo, Once, Cena, Colacion PM -->
+        </div>
+
+        <!-- FILA 2: RANGO HORARIO DE VISUALIZACION EN PANTALLA DE PRODUCCION (HORA CHILE) -->
+        <div class="meal-schedule-bar">
+          <form id="form-horario-tiempo" class="meal-schedule-form">
+            <span id="label-horario-tiempo">🕐 Horario en Producción (Hora Chile):</span>
+            <label for="tiempo-hora-inicio">Desde</label>
+            <input type="time" id="tiempo-hora-inicio" class="form__input" required />
+            <label for="tiempo-hora-fin">hasta</label>
+            <input type="time" id="tiempo-hora-fin" class="form__input" required />
+            <button type="submit" class="btn btn--primary btn--xs">💾 Guardar Horario</button>
+          </form>
+
+          <div class="tabs__group">
+            <span id="badge-par-hidratacion" class="tag tag--pink u-hidden">
+              🔗 Hidratación y Colación AM se muestran a la par en Producción (datos independientes aquí)
+            </span>
+            <span id="badge-estado-tv-tiempo" class="tag tag--violet">
+              Cargando horario TV...
+            </span>
+          </div>
+        </div>
+
+        <!-- FILA 3: SELECTOR DE 4 OPCIONES DE MODULOS + ACCIONES -->
+        <header class="panel__header">
+          <div class="tabs__group" role="tablist" aria-label="Seleccionar módulo a editar">
+            <button type="button" id="mod-opt-1" data-modulo-opt="1" class="tabs__btn tabs__btn--active">
+              Módulo 1 (<span id="count-mod-1">0/25</span>)
+            </button>
+            <button type="button" id="mod-opt-3" data-modulo-opt="3" class="tabs__btn">
+              Módulo 3 (<span id="count-mod-3">0/25</span>)
+            </button>
+            <button type="button" id="mod-opt-4" data-modulo-opt="4" class="tabs__btn">
+              Módulo 4 (<span id="count-mod-4">0/25</span>)
+            </button>
+            <button type="button" id="mod-opt-all" data-modulo-opt="TODOS" class="tabs__btn">
+              Mostrar todos los módulos (<span id="count-mod-all">0/75</span>)
+            </button>
+          </div>
+
+          <div class="tabs__group">
+            <button type="button" id="btn-global-nuevo-usuario" class="btn btn--primary btn--sm">
+              + Crear Nuevo Usuario
+            </button>
+            <button type="button" id="btn-editar-capacidad-activo" class="btn btn--sm">
+              ⚙ Editar Capacidad
+            </button>
+          </div>
+        </header>
+
+        <!-- FILA 4: RESUMEN DEL TIEMPO Y MODULO + BUSCADOR Y FILTROS -->
+        <div class="module-toolbar">
+          <div>
+            <h2 id="titulo-panel-modulos" class="panel__title" style="font-size: 0.96rem;">
+              Desayuno &bull; Módulo 1
+            </h2>
+            <p id="subtitulo-panel-modulos" class="panel__subtitle">
+              Pulse <strong>Editar</strong> (o doble clic en una fila) para modificar Sala, Nombre, si recibe, Preparación/Régimen, IDDSI u Observación de este tiempo de comida.
+            </p>
+          </div>
+
+          <div class="tabs__group">
+            <label for="search-censo" class="u-sr-only">Buscar usuario/paciente</label>
+            <input
+              type="search"
+              id="search-censo"
+              class="form__input form__input--search"
+              placeholder="Buscar nombre, sala (1A, 2A), preparación u obs..."
+            />
+            <label for="filter-disfagia" class="u-sr-only">Filtrar por disfagia</label>
+            <select id="filter-disfagia" class="form__select" style="width: auto;">
+              <option value="">Todas las consistencias</option>
+              <option value="DISFAGIA">Solo Disfagia (IDDSI modificado)</option>
+              <option value="RECIBE">Solo quienes reciben este tiempo</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- TABLA UNICA SEGMENTADA POR TIEMPO DE COMIDA Y ORDENADA POR MODULO -> SALA -->
+        <div class="table-wrap">
+          <table class="data-table" aria-describedby="titulo-panel-modulos">
+            <thead>
+              <tr>
+                <th scope="col">Sala</th>
+                <th scope="col">Nombre del Usuario</th>
+                <th scope="col">Recibe</th>
+                <th scope="col">Régimen / Preparación</th>
+                <th scope="col">Sólidos (IDDSI)</th>
+                <th scope="col">Líquidos (IDDSI)</th>
+                <th scope="col">Observación</th>
+                <th scope="col">Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="tbody-pacientes">
+              <tr><td colspan="8">Cargando pacientes...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </section>
+
+    <!-- =======================================================================
+         SECCION 2: ALARMAS POR HORA (CHILE) + ALERTA MANUAL A PANTALLA TV
+         ======================================================================= -->
+    <section id="section-alarmas" class="u-hidden" aria-label="Alarmas programadas y alerta manual">
+      <div id="alarmas-feedback" class="form__notice section-notice u-hidden" role="status" aria-live="polite"></div>
+
+      <!-- RECUADRO DE ALERTA MANUAL INMEDIATA HACIA LA PANTALLA TV -->
+      <section class="manual-alert-banner" aria-labelledby="titulo-alerta-manual">
+        <div style="display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; flex-wrap: wrap;">
+          <div>
+            <h2 id="titulo-alerta-manual" class="panel__title" style="color: var(--danger-dark);">
+              📢 Emitir Alerta Manual Inmediata a Pantalla de Producción (TV)
+            </h2>
+            <p class="panel__subtitle">
+              Escriba un aviso (ej: "Lavarse manos") para mostrarlo en el letrero central rojo con sonido en la televisión de Producción.
+            </p>
+          </div>
+          <button type="button" id="btn-preset-manual-manos" class="btn btn--pink btn--sm">
+            🧼 Escribir "Lavarse manos"
+          </button>
+        </div>
+
+        <form id="form-alerta-manual-clinico" class="manual-alert-form">
+          <label for="input-alerta-manual-clinico" class="u-sr-only">Mensaje de alerta manual</label>
+          <input
+            type="text"
+            id="input-alerta-manual-clinico"
+            class="manual-alert-form__input"
+            maxlength="120"
+            placeholder="Escriba aquí el aviso para el televisor (ej: Lavarse manos, Revisar temperatura)..."
+            required
+          />
+          <button type="submit" class="btn btn--danger">
+            🚨 Emitir Alerta con Sonido en TV
+          </button>
+        </form>
+      </section>
+
+      <div class="workspace-grid">
+        <section class="panel" aria-labelledby="titulo-alarmas">
+          <header class="panel__header">
+            <div>
+              <h2 id="titulo-alarmas" class="panel__title">
+                ⏰ Alarmas Programadas por Hora (Hora Oficial de Chile)
+              </h2>
+              <p class="panel__subtitle">
+                Se disparan automáticamente en la pantalla de Producción al llegar la hora configurada.
+              </p>
+            </div>
+            <div class="tabs__group">
+              <span id="alarmas-chile-now" class="tag tag--violet">Hora Chile: --:--:--</span>
+              <button type="button" id="btn-nueva-alarma" class="btn btn--primary btn--sm">
+                + Nueva Alarma
+              </button>
+            </div>
+          </header>
+
+          <div class="table-wrap">
+            <table class="data-table" aria-describedby="titulo-alarmas">
+              <thead>
+                <tr>
+                  <th scope="col">Hora Chile</th>
+                  <th scope="col">Aviso / Detalle</th>
+                  <th scope="col">Frecuencia</th>
+                  <th scope="col">Estado</th>
+                  <th scope="col">Acciones</th>
+                </tr>
+              </thead>
+              <tbody id="tbody-alarmas">
+                <tr><td colspan="5">Cargando alarmas programadas...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <aside class="panel panel--sticky" aria-labelledby="alarma-form-title">
+          <header class="panel__header">
+            <div>
+              <h2 id="alarma-form-title" class="panel__title">Crear Alarma por Hora</h2>
+              <p class="panel__subtitle">Plantillas rápidas:</p>
+            </div>
+          </header>
+          <div class="panel__body">
+            <div class="tabs__group" style="margin-bottom: 0.75rem;">
+              <button type="button" class="btn btn--pink btn--xs" data-preset-alarma="Lavarse las manos|Todo el equipo debe realizar lavado clínico de manos obligatorio.">
+                🧼 Lavarse manos
+              </button>
+              <button type="button" class="btn btn--xs" data-preset-alarma="Control de temperatura|Verificar temperatura de preparaciones antes de servir.">
+                🌡️ Temperatura
+              </button>
+              <button type="button" class="btn btn--xs" data-preset-alarma="Hidratación asistida IDDSI|Preparar líquidos espesados IDDSI para ronda de hidratación.">
+                💧 Hidratación
+              </button>
+            </div>
+
+            <form id="form-alarma" class="form">
+              <input type="hidden" id="al-id" />
+              <div id="al-mode-banner" class="form__notice form__notice--violet">
+                Configure el aviso y la hora chilena (formato 24 horas).
+              </div>
+
+              <div class="form__group">
+                <label for="al-titulo" class="form__label">Título de la Alarma (visible en grande en TV)</label>
+                <input type="text" id="al-titulo" class="form__input" maxlength="120" placeholder="Ej: Lavarse las manos" required />
+              </div>
+
+              <div class="form__group">
+                <label for="al-mensaje" class="form__label">Detalle / Indicación</label>
+                <textarea id="al-mensaje" class="form__textarea" rows="2" maxlength="255" placeholder="Ej: Previo al servicio de almuerzo realizar higiene de manos."></textarea>
+              </div>
+
+              <div class="form__row">
+                <div class="form__group">
+                  <label for="al-hora" class="form__label">Hora Oficial Chile (24h)</label>
+                  <input type="time" id="al-hora" class="form__input" value="12:00" required />
+                </div>
+                <div class="form__group">
+                  <label for="al-dias" class="form__label">Días de Aplicación</label>
+                  <select id="al-dias" class="form__select">
+                    <option value="TODOS">Todos los días (Lun a Dom)</option>
+                    <option value="1,2,3,4,5">Lunes a Viernes</option>
+                    <option value="6,7">Sábado y Domingo</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form__group">
+                <label for="al-activa" class="form__label">Estado de la Alarma</label>
+                <select id="al-activa" class="form__select">
+                  <option value="1">Habilitada (Activa)</option>
+                  <option value="0">Desactivada (En pausa)</option>
+                </select>
+              </div>
+
+              <div class="form__actions">
+                <button type="submit" id="btn-submit-alarma" class="btn btn--primary btn--full">
+                  Guardar Alarma Programada
+                </button>
+                <button type="button" id="btn-cancelar-alarma" class="btn btn--sm u-hidden">
+                  Cancelar Edición
+                </button>
+              </div>
+            </form>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         SECCION 3: PERSONAL / CUENTAS DE ACCESO
+         ======================================================================= -->
+    <section id="section-usuarios" class="u-hidden" aria-label="Gestión de Personal y Cuentas de Acceso">
+      <div id="usuarios-feedback" class="form__notice section-notice u-hidden" role="status" aria-live="polite"></div>
+
+      <div class="workspace-grid">
+        <section class="panel" aria-labelledby="titulo-crud-usuarios">
+          <header class="panel__header">
+            <div>
+              <h2 id="titulo-crud-usuarios" class="panel__title">Cuentas de Acceso del Centro</h2>
+              <p class="panel__subtitle">
+                Cree un usuario y contraseña para cada nutricionista o televisor de producción en la red local.
+              </p>
+            </div>
+            <button type="button" id="btn-nuevo-personal" class="btn btn--primary btn--sm">+ Nueva Cuenta</button>
+          </header>
+
+          <div class="table-wrap">
+            <table class="data-table" aria-describedby="titulo-crud-usuarios">
+              <thead>
+                <tr>
+                  <th scope="col">ID</th>
+                  <th scope="col">Profesional / Correo</th>
+                  <th scope="col">Perfil</th>
+                  <th scope="col">Estado</th>
+                  <th scope="col">Movimientos</th>
+                  <th scope="col">Acciones</th>
+                </tr>
+              </thead>
+              <tbody id="tbody-usuarios">
+                <tr><td colspan="6">Cargando cuentas...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <aside class="panel panel--sticky" aria-labelledby="usr-form-title">
+          <header class="panel__header">
+            <h2 id="usr-form-title" class="panel__title">Crear Cuenta de Acceso</h2>
+          </header>
+          <div class="panel__body">
+            <form id="form-crud-usuario" class="form">
+              <input type="hidden" id="usr-id" />
+              <div id="usr-mode-banner" class="form__notice form__notice--violet">
+                Registre un profesional autorizado para ingresar desde cualquier PC de la red local.
+              </div>
+              <div class="form__group">
+                <label for="usr-nombre" class="form__label">Nombre Completo</label>
+                <input type="text" id="usr-nombre" class="form__input" maxlength="120" placeholder="Ej: Nut. Francisca Rojas" required />
+              </div>
+              <div class="form__group">
+                <label for="usr-correo" class="form__label">Correo Institucional</label>
+                <input type="email" id="usr-correo" class="form__input" maxlength="120" placeholder="nombre@capredena.gob.cl" required />
+              </div>
+              <div class="form__row">
+                <div class="form__group">
+                  <label for="usr-rol" class="form__label">Perfil</label>
+                  <select id="usr-rol" class="form__select" required></select>
+                </div>
+                <div class="form__group">
+                  <label for="usr-estado" class="form__label">Estado</label>
+                  <select id="usr-estado" class="form__select" required>
+                    <option value="1">Activa</option>
+                    <option value="0">Inactiva</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form__group">
+                <label for="usr-password" class="form__label" id="usr-password-label">Contraseña</label>
+                <input type="password" id="usr-password" class="form__input" placeholder="Mín. 8 caracteres (letras y números)" autocomplete="new-password" />
+              </div>
+              <div class="form__actions">
+                <button type="submit" id="btn-submit-usuario" class="btn btn--primary btn--full">Crear Cuenta</button>
+                <button type="button" id="btn-cancelar-usuario" class="btn btn--sm u-hidden">Cancelar</button>
+              </div>
+            </form>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         SECCION 4: REGIMENES DIETOTERAPEUTICOS
+         ======================================================================= -->
+    <section id="section-regimenes" class="u-hidden" aria-label="Catálogo de Regímenes">
+      <div id="regimenes-feedback" class="form__notice section-notice u-hidden" role="status" aria-live="polite"></div>
+
+      <div class="workspace-grid">
+        <section class="panel" aria-labelledby="titulo-crud-regimenes">
+          <header class="panel__header">
+            <div>
+              <h2 id="titulo-crud-regimenes" class="panel__title">Catálogo de Regímenes Dietoterapéuticos</h2>
+              <p class="panel__subtitle">Los cambios se propagan automáticamente a todos los módulos.</p>
+            </div>
+            <button type="button" id="btn-nuevo-regimen" class="btn btn--primary btn--sm">+ Nuevo Régimen</button>
+          </header>
+
+          <div class="table-wrap">
+            <table class="data-table" aria-describedby="titulo-crud-regimenes">
+              <thead>
+                <tr>
+                  <th scope="col">ID</th>
+                  <th scope="col">Régimen</th>
+                  <th scope="col">Restricción Nutricional</th>
+                  <th scope="col">Uso Clínico</th>
+                  <th scope="col">Acciones</th>
+                </tr>
+              </thead>
+              <tbody id="tbody-regimenes">
+                <tr><td colspan="5">Cargando regímenes...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <aside class="panel panel--sticky" aria-labelledby="reg-form-title">
+          <header class="panel__header">
+            <h2 id="reg-form-title" class="panel__title">Crear Régimen</h2>
+          </header>
+          <div class="panel__body">
+            <form id="form-crud-regimen" class="form">
+              <input type="hidden" id="reg-id" />
+              <div id="reg-mode-banner" class="form__notice form__notice--violet">
+                Agregue o modifique un régimen dietoterapéutico.
+              </div>
+              <div class="form__group">
+                <label for="reg-nombre" class="form__label">Nombre del Régimen</label>
+                <input type="text" id="reg-nombre" class="form__input" maxlength="100" required />
+              </div>
+              <div class="form__group">
+                <label for="reg-restriccion" class="form__label">Restricción Nutricional</label>
+                <textarea id="reg-restriccion" class="form__textarea" rows="3" maxlength="255" required></textarea>
+              </div>
+              <div class="form__actions">
+                <button type="submit" id="btn-submit-regimen" class="btn btn--primary btn--full">Guardar Régimen</button>
+                <button type="button" id="btn-cancelar-regimen" class="btn btn--sm u-hidden">Cancelar</button>
+              </div>
+            </form>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         SECCION 5: HISTORIAL CLINICO INMUTABLE
+         ======================================================================= -->
+    <section id="section-historial" class="u-hidden" aria-label="Historial Clínico">
+      <div class="kpi-grid">
+        <article class="kpi-card">
+          <span class="kpi-card__label">Registros Históricos</span>
+          <strong id="hist-kpi-total" class="kpi-card__value">0</strong>
+        </article>
+        <article class="kpi-card kpi-card--success">
+          <span class="kpi-card__label">Ingresos</span>
+          <strong id="hist-kpi-ingresos" class="kpi-card__value">0</strong>
+        </article>
+        <article class="kpi-card kpi-card--pink">
+          <span class="kpi-card__label">Modificaciones</span>
+          <strong id="hist-kpi-modificaciones" class="kpi-card__value">0</strong>
+        </article>
+        <article class="kpi-card kpi-card--danger">
+          <span class="kpi-card__label">Altas</span>
+          <strong id="hist-kpi-altas" class="kpi-card__value">0</strong>
+          <span id="hist-kpi-top-regimen" class="kpi-card__meta">Régimen líder: --</span>
+        </article>
+      </div>
+
+      <section class="panel" aria-labelledby="titulo-auditoria">
+        <header class="panel__header">
+          <div>
+            <h2 id="titulo-auditoria" class="panel__title">Historial Clínico Inmutable</h2>
+          </div>
+          <form id="form-filtros-historial" class="tabs__group">
+            <input type="text" id="hist-paciente" class="form__input" style="width: 180px;" placeholder="Nombre o ficha..." />
+            <select id="hist-tipo" class="form__select" style="width: auto;">
+              <option value="">Todos</option>
+              <option value="INGRESO">INGRESO</option>
+              <option value="MODIFICACION">MODIFICACION</option>
+              <option value="ALTA">ALTA</option>
+            </select>
+            <input type="date" id="hist-desde" class="form__input" style="width: auto;" />
+            <input type="date" id="hist-hasta" class="form__input" style="width: auto;" />
+            <button type="submit" class="btn btn--primary btn--sm">Filtrar</button>
+            <button type="button" id="btn-limpiar-historial" class="btn btn--sm">Limpiar</button>
+            <button type="button" id="btn-exportar-respaldo" class="btn btn--success btn--sm">Exportar Respaldo</button>
+          </form>
+        </header>
+
+        <div class="table-wrap">
+          <table class="data-table" aria-describedby="titulo-auditoria">
+            <thead>
+              <tr>
+                <th scope="col">ID</th>
+                <th scope="col">Fecha / Hora (Chile)</th>
+                <th scope="col">Movimiento</th>
+                <th scope="col">Usuario / Módulo</th>
+                <th scope="col">Régimen e IDDSI</th>
+                <th scope="col">Detalle y Profesional</th>
+              </tr>
+            </thead>
+            <tbody id="tbody-historial">
+              <tr><td colspan="6">Consultando historial...</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="panel__body" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem;">
+          <span id="hist-paginacion-info" class="panel__subtitle">Página 1</span>
+          <div class="tabs__group">
+            <button type="button" id="btn-hist-prev" class="btn btn--sm">&laquo; Anterior</button>
+            <button type="button" id="btn-hist-next" class="btn btn--sm">Siguiente &raquo;</button>
+          </div>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <!-- MODAL 1: CREAR NUEVO USUARIO / PACIENTE -->
+  <div id="modal-nuevo-usuario" class="modal-backdrop u-hidden" role="dialog" aria-modal="true" aria-labelledby="modal-ing-title">
+    <div class="modal-card">
+      <header class="modal-card__header">
+        <h2 id="modal-ing-title" class="modal-card__title">+ Crear Nuevo Usuario en Módulo</h2>
+        <button type="button" class="btn btn--sm" data-close-modal="modal-nuevo-usuario">✕</button>
+      </header>
+      <div class="modal-card__body">
+        <form id="form-crud-ingreso" class="form">
+          <div class="form__notice form__notice--violet">
+            Si el módulo alcanzó sus 25 cupos base, puede incorporar usuarios adicionales ampliando el módulo automáticamente.
+          </div>
+          <div class="form__group">
+            <label for="ing-nombre" class="form__label">Nombre Completo del Usuario / Paciente</label>
+            <input type="text" id="ing-nombre" class="form__input" maxlength="120" placeholder="Ej: Marcelo Apablaza" required />
+          </div>
+          <div class="form__row">
+            <div class="form__group">
+              <label for="ing-modulo" class="form__label">Módulo</label>
+              <select id="ing-modulo" class="form__select" required>
+                <option value="1">Módulo 1</option>
+                <option value="3">Módulo 3</option>
+                <option value="4">Módulo 4</option>
+              </select>
+            </div>
+            <div class="form__group">
+              <label for="ing-sala" class="form__label">Sala</label>
+              <input
+                type="text"
+                id="ing-sala"
+                class="form__input"
+                maxlength="40"
+                value="1A"
+                placeholder="Ej: 1A, 1B, 2A, 2B..."
+                required
+              />
+            </div>
+          </div>
+          <div class="form__group">
+            <label for="ing-regimen" class="form__label">Régimen Dietoterapéutico</label>
+            <select id="ing-regimen" class="form__select" required></select>
+          </div>
+          <div class="form__row">
+            <div class="form__group">
+              <label for="ing-iddsi-solido" class="form__label">Sólidos (IDDSI 3 a 7)</label>
+              <select id="ing-iddsi-solido" class="form__select" required></select>
+            </div>
+            <div class="form__group">
+              <label for="ing-iddsi-liquido" class="form__label">Líquidos (IDDSI 0 a 4)</label>
+              <select id="ing-iddsi-liquido" class="form__select" required></select>
+            </div>
+          </div>
+          <div class="form__group">
+            <label for="ing-alergias" class="form__label">Observación Clínica / Indicaciones</label>
+            <input type="text" id="ing-alergias" class="form__input" maxlength="255" placeholder="Ej: Con cuchara pequeña." />
+          </div>
+          <div class="form__actions">
+            <button type="submit" class="btn btn--primary btn--full">Crear Usuario y Notificar a Producción</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 2: EDITAR USUARIO / MINUTA -->
+  <div id="modal-editar-usuario" class="modal-backdrop u-hidden" role="dialog" aria-modal="true" aria-labelledby="modal-edit-title">
+    <div class="modal-card">
+      <header class="modal-card__header">
+        <h2 id="modal-edit-title" class="modal-card__title">Editar Usuario / Prescripción IDDSI</h2>
+        <button type="button" class="btn btn--sm" data-close-modal="modal-editar-usuario">✕</button>
+      </header>
+      <div class="modal-card__body">
+        <form id="form-crud-editar" class="form">
+          <input type="hidden" id="edit-id-paciente" />
+          <div id="edit-patient-banner" class="form__notice form__notice--pink"></div>
+          <div class="form__group">
+            <label for="edit-nombre" class="form__label">Nombre Completo del Usuario / Paciente</label>
+            <input type="text" id="edit-nombre" class="form__input" maxlength="120" required />
+          </div>
+          <div class="form__row">
+            <div class="form__group">
+              <label for="edit-modulo" class="form__label">Módulo</label>
+              <select id="edit-modulo" class="form__select" required>
+                <option value="1">Módulo 1</option>
+                <option value="3">Módulo 3</option>
+                <option value="4">Módulo 4</option>
+              </select>
+            </div>
+            <div class="form__group">
+              <label for="edit-sala" class="form__label">Sala</label>
+              <input type="text" id="edit-sala" class="form__input" maxlength="40" placeholder="Ej: Sala 1" required />
+            </div>
+          </div>
+          <div class="form__group">
+            <label for="edit-cama" class="form__label">Cama / Cupo</label>
+            <input type="number" id="edit-cama" class="form__input" min="1" max="150" required />
+          </div>
+          <div class="form__group">
+            <label for="edit-regimen" class="form__label">Régimen Dietoterapéutico</label>
+            <select id="edit-regimen" class="form__select" required></select>
+          </div>
+          <div class="form__row">
+            <div class="form__group">
+              <label for="edit-iddsi-solido" class="form__label">Sólidos (IDDSI 3 a 7)</label>
+              <select id="edit-iddsi-solido" class="form__select" required></select>
+            </div>
+            <div class="form__group">
+              <label for="edit-iddsi-liquido" class="form__label">Líquidos (IDDSI 0 a 4)</label>
+              <select id="edit-iddsi-liquido" class="form__select" required></select>
+            </div>
+          </div>
+          <div class="form__group">
+            <label for="edit-alergias" class="form__label">Observación / Alergias</label>
+            <textarea id="edit-alergias" class="form__textarea" rows="2" maxlength="255" placeholder="Ej: Con cuchara pequeña."></textarea>
+          </div>
+          <div class="form__actions">
+            <button type="submit" class="btn btn--primary btn--full">Guardar Cambios y Alertar a Producción</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 3: ALTA CLINICA -->
+  <div id="modal-alta-usuario" class="modal-backdrop u-hidden" role="dialog" aria-modal="true" aria-labelledby="modal-alta-title">
+    <div class="modal-card modal-card--danger">
+      <header class="modal-card__header">
+        <h2 id="modal-alta-title" class="modal-card__title">Confirmar Alta Clínica</h2>
+        <button type="button" class="btn btn--sm" data-close-modal="modal-alta-usuario">✕</button>
+      </header>
+      <div class="modal-card__body">
+        <form id="form-crud-alta" class="form">
+          <input type="hidden" id="alta-id-paciente" />
+          <div id="alta-patient-summary" class="form__notice form__notice--danger"></div>
+          <div class="form__group">
+            <label for="alta-motivo" class="form__label">Motivo de Egreso</label>
+            <select id="alta-motivo" class="form__select" required>
+              <option value="Alta Médica Domiciliaria">Alta Médica Domiciliaria</option>
+              <option value="Alta médica por evolución clínica favorable">Alta médica por evolución clínica favorable</option>
+              <option value="Derivación a otro establecimiento">Derivación a otro establecimiento</option>
+              <option value="Egreso administrativo institucional">Egreso administrativo institucional</option>
+            </select>
+          </div>
+          <div class="form__actions">
+            <button type="submit" class="btn btn--danger btn--full">Confirmar Alta y Alertar a Producción</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 4: EDITAR CAPACIDAD DE MODULO -->
+  <div id="modal-capacidad-modulo" class="modal-backdrop u-hidden" role="dialog" aria-modal="true" aria-labelledby="modal-cap-title">
+    <div class="modal-card">
+      <header class="modal-card__header">
+        <h2 id="modal-cap-title" class="modal-card__title">Editar Capacidad del Módulo</h2>
+        <button type="button" class="btn btn--sm" data-close-modal="modal-capacidad-modulo">✕</button>
+      </header>
+      <div class="modal-card__body">
+        <form id="form-editar-capacidad" class="form">
+          <div class="form__group">
+            <label for="cap-numero-modulo" class="form__label">Módulo a Editar</label>
+            <select id="cap-numero-modulo" class="form__select" required>
+              <option value="1">Módulo 1</option>
+              <option value="3">Módulo 3</option>
+              <option value="4">Módulo 4</option>
+            </select>
+          </div>
+          <div id="cap-info-banner" class="form__notice form__notice--violet"></div>
+          <div class="form__group">
+            <label for="cap-maxima" class="form__label">Capacidad Máxima de Pacientes (Base: 25)</label>
+            <input type="number" id="cap-maxima" class="form__input" min="1" max="150" required />
+          </div>
+          <div class="tabs__group">
+            <button type="button" id="btn-cap-plus1" class="btn btn--xs">+1 cupo</button>
+            <button type="button" id="btn-cap-plus5" class="btn btn--xs">+5 cupos</button>
+            <button type="button" id="btn-cap-base25" class="btn btn--xs">Volver a base (25)</button>
+          </div>
+          <div class="form__group">
+            <label for="cap-descripcion" class="form__label">Descripción del Módulo</label>
+            <input type="text" id="cap-descripcion" class="form__input" maxlength="255" />
+          </div>
+          <div class="form__actions">
+            <button type="submit" class="btn btn--primary btn--full">Guardar Capacidad del Módulo</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 5: ACCESO RED LOCAL -->
+  <div id="modal-red-local" class="modal-backdrop u-hidden" role="dialog" aria-modal="true" aria-labelledby="modal-red-title">
+    <div class="modal-card">
+      <header class="modal-card__header">
+        <h2 id="modal-red-title" class="modal-card__title">🌐 Acceso en Red Local (LAN) del Centro</h2>
+        <button type="button" class="btn btn--sm" data-close-modal="modal-red-local">✕</button>
+      </header>
+      <div class="modal-card__body">
+        <div id="red-local-content" class="form">
+          <p class="panel__subtitle">Consultando direcciones de red local...</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast u-hidden" role="status" aria-live="polite"></div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/js/alertEngine.js"></script>
+  <script src="/js/clinico.js"></script>
+</body>
+</html>

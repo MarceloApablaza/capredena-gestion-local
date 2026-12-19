@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Pantalla TV Producción — Carrusel Módulos 1, 3 y 4 CAPREDENA Limache" />
+  <title>Producción | CAPREDENA Limache</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body class="tv-viewport">
+  <!-- BARRA SUPERIOR MINIMA (SOLO IDENTIFICACION DE PERFIL PRODUCCION + HORA OFICIAL CHILE, CERO BOTONES) -->
+  <header class="tv-topbar" role="banner">
+    <div class="tv-topbar__left">
+      <span class="tv-topbar__brand">CAPREDENA Limache</span>
+      <span class="tv-topbar__profile">Producción</span>
+      <span id="tv-meal-badge" class="tv-topbar__meal">Cargando horario...</span>
+    </div>
+    <div class="tv-topbar__right">
+      <div id="ws-status-pill" class="topbar__live" aria-live="polite">
+        <span class="topbar__live-dot" aria-hidden="true"></span>
+        <span id="ws-status-text">EN VIVO</span>
+      </div>
+      <div id="live-clock" class="tv-topbar__clock" aria-label="Hora oficial de Chile">
+        00:00:00
+      </div>
+    </div>
+  </header>
+
+  <!-- CARRUSEL HORIZONTAL DE NOVEDADES (CAMBIOS IDDSI, ALTAS, INGRESOS, ANUNCIOS Y ALARMAS) -->
+  <section class="tv-ticker" aria-label="Carrusel horizontal de novedades recientes">
+    <span class="tv-ticker__badge">🔔 Novedades</span>
+    <div id="tv-ticker-viewport" class="tv-ticker__viewport">
+      <div id="tv-ticker-track" class="tv-ticker__track tv-ticker__track--static">
+        <div class="tv-ticker__group">
+          <span class="tv-ticker-item">Cargando novedades del turno...</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PANTALLA COMPLETA DE 3 CARRUSELES VERTICALES SIN SCROLL NI CONTROLES -->
+  <main class="tv-main" role="main">
+    <div id="modules-board-produccion" class="modules-board" aria-label="Carrusel Módulos 1, 3 y 4">
+      <!-- Renderizado automaticamente por carouselEngine.js -->
+    </div>
+  </main>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/js/alertEngine.js"></script>
+  <script src="/js/carouselEngine.js"></script>
+  <script src="/js/cocina.js"></script>
+</body>
+</html>

@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Portal de Acceso Local en Red - Sistema Dietoterapéutico CAPREDENA Limache" />
+  <title>Acceso Red Local | CAPREDENA Limache</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <main class="auth" role="main">
+    <section class="auth__card" aria-labelledby="titulo-portal">
+      <header class="auth__header">
+        <span class="auth__eyebrow">CAPREDENA Limache &bull; Sistema Red Local (LAN)</span>
+        <h1 id="titulo-portal" class="auth__title">
+          Gestión Dietoterapéutica e IDDSI
+        </h1>
+        <p class="auth__desc">
+          Módulos 1, 3 y 4 &bull; Perfil Nutricionista y Pantalla de Producción en tiempo real.
+        </p>
+      </header>
+
+      <nav class="tabs__group" aria-label="Opciones de acceso" style="margin-bottom: 0.9rem;">
+        <button
+          type="button"
+          id="tab-btn-login"
+          class="tabs__btn tabs__btn--active"
+          aria-selected="true"
+        >
+          Iniciar Sesión
+        </button>
+        <button
+          type="button"
+          id="tab-btn-recovery"
+          class="tabs__btn"
+          aria-selected="false"
+        >
+          Recuperar Contraseña
+        </button>
+      </nav>
+
+      <div
+        id="auth-feedback"
+        class="form__notice u-hidden"
+        role="status"
+        aria-live="polite"
+      ></div>
+
+      <!-- FORMULARIO LOGIN -->
+      <form id="form-login" class="form" novalidate>
+        <div class="form__group">
+          <label for="login-correo" class="form__label">Correo Institucional</label>
+          <input
+            type="email"
+            id="login-correo"
+            name="correo_institucional"
+            class="form__input"
+            placeholder="usuario@capredena.gob.cl"
+            autocomplete="username"
+            required
+          />
+        </div>
+
+        <div class="form__group">
+          <label for="login-password" class="form__label">Contraseña</label>
+          <input
+            type="password"
+            id="login-password"
+            name="password"
+            class="form__input"
+            placeholder="Ingrese su contraseña"
+            autocomplete="current-password"
+            required
+          />
+        </div>
+
+        <div class="form__actions">
+          <button type="submit" id="btn-submit-login" class="btn btn--primary btn--full">
+            Ingresar al Sistema
+          </button>
+        </div>
+      </form>
+
+      <!-- RECUPERACION POR TOKEN -->
+      <div id="panel-recovery" class="u-hidden">
+        <form id="form-solicitar-token" class="form" novalidate>
+          <p class="panel__subtitle">
+            Paso 1: Solicite un código temporal de recuperación (vigencia: 15 min).
+          </p>
+          <div class="form__group">
+            <label for="rec-correo" class="form__label">Correo Institucional</label>
+            <input
+              type="email"
+              id="rec-correo"
+              class="form__input"
+              placeholder="nutricion.clinica@capredena.gob.cl"
+              required
+            />
+          </div>
+          <button type="submit" class="btn btn--primary btn--full">
+            Generar Token de Recuperación
+          </button>
+        </form>
+
+        <hr style="border: 0; border-top: 1px solid var(--border); margin: 0.9rem 0;" />
+
+        <form id="form-restablecer-clave" class="form" novalidate>
+          <p class="panel__subtitle">
+            Paso 2: Ingrese el token recibido y defina su nueva contraseña.
+          </p>
+          <div class="form__group">
+            <label for="res-token" class="form__label">Token Temporal</label>
+            <input
+              type="text"
+              id="res-token"
+              class="form__input"
+              placeholder="Ej: TKN-8A4F-CAPR"
+              required
+            />
+          </div>
+          <div class="form__group">
+            <label for="res-password" class="form__label">Nueva Contraseña</label>
+            <input
+              type="password"
+              id="res-password"
+              class="form__input"
+              placeholder="Mínimo 8 caracteres (letras y números)"
+              required
+            />
+          </div>
+          <button type="submit" class="btn btn--success btn--full">
+            Actualizar Contraseña
+          </button>
+        </form>
+      </div>
+
+      <!-- ACCESO RAPIDO DE PRUEBA -->
+      <aside class="auth__demo" aria-label="Perfiles de acceso rápido">
+        <p class="auth__demo-title">Acceso Rápido (Pruebas del Centro):</p>
+        <div class="auth__demo-grid">
+          <button type="button" id="demo-clinico" class="btn btn--primary btn--sm">
+            Nutricionista
+          </button>
+          <button type="button" id="demo-cocina" class="btn btn--pink btn--sm">
+            Producción
+          </button>
+        </div>
+      </aside>
+
+      <!-- INFORMACION DE RED LOCAL -->
+      <div id="login-lan-info" class="auth__lan-box">
+        Conectando con información de red local...
+      </div>
+    </section>
+  </main>
+
+  <script src="/js/login.js"></script>
+</body>
+</html>
